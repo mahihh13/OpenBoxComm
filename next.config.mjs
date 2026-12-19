@@ -206,6 +206,22 @@ const nextConfig = {
       { source: '/logo.png', destination: '/images/OB.png' },
       { source: '/favicon', destination: '/images/OB.png' },
       { source: '/favicon.png', destination: '/images/OB.png' },
+
+      // Server logos
+      { source: '/logo/dev', destination: '/images/dev.png' },
+      { source: '/logo/dev.png', destination: '/images/dev.png' },
+      { source: '/dev-logo', destination: '/images/dev.png' },
+      { source: '/dev-logo.png', destination: '/images/dev.png' },
+
+      { source: '/logo/gg', destination: '/images/gg.png' },
+      { source: '/logo/gg.png', destination: '/images/gg.png' },
+      { source: '/gg-logo', destination: '/images/gg.png' },
+      { source: '/gg-logo.png', destination: '/images/gg.png' },
+
+      { source: '/logo/jn', destination: '/images/jn.png' },
+      { source: '/logo/jn.png', destination: '/images/jn.png' },
+      { source: '/jn-logo', destination: '/images/jn.png' },
+      { source: '/jn-logo.png', destination: '/images/jn.png' },
     ]
   },
 }
