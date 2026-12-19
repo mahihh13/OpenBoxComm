@@ -198,6 +198,16 @@ const nextConfig = {
       { source: '/legal/event', destination: '/legal/event-policy', permanent: true },
     ]
   },
+
+  // ── Direct logo / favicon asset routes ────────────────────────────────────
+  async rewrites() {
+    return [
+      { source: '/logo', destination: '/images/OB.png' },
+      { source: '/logo.png', destination: '/images/OB.png' },
+      { source: '/favicon', destination: '/images/OB.png' },
+      { source: '/favicon.png', destination: '/images/OB.png' },
+    ]
+  },
 }
 
 export default nextConfig
