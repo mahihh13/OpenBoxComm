@@ -133,24 +133,24 @@ const nextConfig = {
       { source: '/server', destination: '/servers', permanent: true },
       { source: '/servs', destination: '/servers', permanent: true },
 
-      // Direct server name shortcuts (/server_name -> /servers/[slug])
-      { source: '/jn', destination: '/servers/jn', permanent: true },
-      { source: '/junction', destination: '/servers/jn', permanent: true },
-      { source: '/ob-jn', destination: '/servers/jn', permanent: true },
-      { source: '/objn', destination: '/servers/jn', permanent: true },
-      { source: '/ob-junction', destination: '/servers/jn', permanent: true },
-      { source: '/servers/junction', destination: '/servers/jn', permanent: true },
+      // Direct server name shortcuts (/server_name -> /servers/[slug]) with HTTP 301
+      { source: '/jn', destination: '/servers/jn', statusCode: 301 },
+      { source: '/junction', destination: '/servers/jn', statusCode: 301 },
+      { source: '/ob-jn', destination: '/servers/jn', statusCode: 301 },
+      { source: '/objn', destination: '/servers/jn', statusCode: 301 },
+      { source: '/ob-junction', destination: '/servers/jn', statusCode: 301 },
+      { source: '/servers/junction', destination: '/servers/jn', statusCode: 301 },
 
-      { source: '/dev', destination: '/servers/dev', permanent: true },
-      { source: '/ob-dev', destination: '/servers/dev', permanent: true },
-      { source: '/obdev', destination: '/servers/dev', permanent: true },
-      { source: '/servers/ob-dev', destination: '/servers/dev', permanent: true },
+      { source: '/dev', destination: '/servers/dev', statusCode: 301 },
+      { source: '/ob-dev', destination: '/servers/dev', statusCode: 301 },
+      { source: '/obdev', destination: '/servers/dev', statusCode: 301 },
+      { source: '/servers/ob-dev', destination: '/servers/dev', statusCode: 301 },
 
-      { source: '/gg', destination: '/servers/gg', permanent: true },
-      { source: '/ob-gg', destination: '/servers/gg', permanent: true },
-      { source: '/obgg', destination: '/servers/gg', permanent: true },
-      { source: '/gaming', destination: '/servers/gg', permanent: true },
-      { source: '/servers/ob-gg', destination: '/servers/gg', permanent: true },
+      { source: '/gg', destination: '/servers/gg', statusCode: 301 },
+      { source: '/ob-gg', destination: '/servers/gg', statusCode: 301 },
+      { source: '/obgg', destination: '/servers/gg', statusCode: 301 },
+      { source: '/gaming', destination: '/servers/gg', statusCode: 301 },
+      { source: '/servers/ob-gg', destination: '/servers/gg', statusCode: 301 },
 
       // Events page (note: /event* routes except /legal/event)
       { source: '/event/:slug', destination: '/events/:slug', permanent: true },
