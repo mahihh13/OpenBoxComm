@@ -10,9 +10,10 @@ import { SITE_URL } from '@/lib/constants'
  * Standard metadata defaults
  */
 export const defaultMetadata = {
-  title: 'Open Box Community | Free Discord for Developers, Gamers & Students',
-  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
-  keywords: ['Open Box', 'Discord community', 'gaming', 'development', 'learning', 'networking'],
+  title: 'Open Box | Multi-Community Platform for Developers, Gamers & Students',
+  description:
+    'Open Box is a free multi-community platform bringing together developers, programmers, students, gamers, and creators to connect, collaborate, and learn.',
+  keywords: ['Open Box', 'Open Box Community', 'Discord community', 'developer community', 'gaming community', 'student community'],
   baseUrl: SITE_URL,
 }
 
@@ -21,6 +22,22 @@ export const defaultMetadata = {
  * @param config - Page-specific metadata configuration
  * @returns Metadata object ready for Next.js
  */
+export function buildOgImageUrl(params: {
+  title: string
+  subtitle?: string
+  tag?: string
+  meta?: string
+  accent?: 'cyan' | 'pink' | 'lime' | 'emerald' | 'rose' | 'violet' | 'indigo'
+}): string {
+  const search = new URLSearchParams()
+  search.set('title', params.title)
+  if (params.subtitle) search.set('subtitle', params.subtitle)
+  if (params.tag) search.set('tag', params.tag)
+  if (params.meta) search.set('meta', params.meta)
+  if (params.accent) search.set('accent', params.accent)
+  return `${SITE_URL}/og?${search.toString()}`
+}
+
 export function generatePageMetadata(config: {
   title: string
   description: string
@@ -31,41 +48,71 @@ export function generatePageMetadata(config: {
   type?: 'website' | 'article' | 'profile'
   imageWidth?: number
   imageHeight?: number
+  noIndex?: boolean
+  publishedTime?: string
+  authors?: string[]
+  ogTag?: string
+  ogMeta?: string
+  ogAccent?: 'cyan' | 'pink' | 'lime' | 'emerald' | 'rose' | 'violet' | 'indigo'
 }): Metadata {
   const {
     title,
     description,
-    keywords = defaultMetadata.keywords,
+    keywords,
     path,
-    imageUrl = '/images/og-default.png',
-    imageAlt = 'Open Box Community',
+    imageUrl,
+    imageAlt = `${title} | Open Box`,
     type = 'website',
     imageWidth = 1200,
     imageHeight = 630,
+    noIndex = false,
+    publishedTime,
+    authors,
+    ogTag,
+    ogMeta,
+    ogAccent = 'cyan',
   } = config
 
-  const canonicalUrl = `${SITE_URL}${path}`
+  const normalizedPath = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`
+  const absoluteImageUrl = imageUrl
+    ? imageUrl.startsWith('http')
+      ? imageUrl
+      : `${SITE_URL}${imageUrl}`
+    : buildOgImageUrl({
+        title,
+        subtitle: description,
+        tag: ogTag,
+        meta: ogMeta,
+        accent: ogAccent,
+      })
 
   return {
     title,
     description,
-    keywords: [...keywords, ...defaultMetadata.keywords],
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: { canonical: canonicalUrl },
-    robots: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true },
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
     openGraph: {
       title,
       description,
       url: canonicalUrl,
       type,
       siteName: 'Open Box',
+      locale: 'en',
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && authors ? { authors } : {}),
       images: [
         {
-          url: imageUrl,
+          url: absoluteImageUrl,
           width: imageWidth,
           height: imageHeight,
           alt: imageAlt,
@@ -76,7 +123,7 @@ export function generatePageMetadata(config: {
       card: 'summary_large_image',
       title,
       description,
-      images: [imageUrl],
+      images: [absoluteImageUrl],
       creator: '@Openboxcomm',
       site: '@Openboxcomm',
     },
@@ -88,19 +135,31 @@ export function generatePageMetadata(config: {
  */
 export interface BreadcrumbItem {
   name: string
-  path: string
+  path?: string
 }
 
 export function generateBreadcrumbSchema(items: BreadcrumbItem[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: `${SITE_URL}${item.path}`,
-    })),
+    itemListElement: items.map((item, index) => {
+      const isLast = index === items.length - 1
+      const entry: {
+        '@type': 'ListItem'
+        position: number
+        name: string
+        item?: string
+      } = {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+      }
+      if (!isLast && item.path) {
+        const normalized = item.path === '/' ? '/' : item.path.startsWith('/') ? item.path : `/${item.path}`
+        entry.item = `${SITE_URL}${normalized}`
+      }
+      return entry
+    }),
   }
 }
 

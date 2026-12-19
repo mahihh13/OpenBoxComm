@@ -1,19 +1,19 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import Link from 'next/link'
-import { Mail, MessageSquare, ExternalLink, Send, ShieldCheck, Globe, Clock, ArrowRight } from 'lucide-react'
+import { Mail, MessageSquare, ExternalLink, Send, ShieldCheck, Globe, Clock, ArrowRight, AlertTriangle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Contact the Team',
   description: 'Get in touch with the Open Box team. Reach us by email, Discord, or through our contact form.',
-  openGraph: {
-    title: 'Contact Us - Open Box',
-    description: 'Get in touch with the Open Box team via email, Discord, or our contact form.',
-  },
-  alternates: { canonical: '/contact-us' },
-}
+  path: '/contact-us',
+  ogTag: 'Contact',
+  ogAccent: 'indigo',
+})
 
 const emails = [
   { label: 'General', address: 'hello@openboxcomm.in', desc: 'General inquiries and feedback' },
@@ -25,6 +25,36 @@ const emails = [
 export default function ContactUsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Contact' }]} />
+
+      {/* Email Technical Issue Notice Banner */}
+      <div
+        role="alert"
+        className="mb-8 flex flex-col gap-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-foreground sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <div className="text-sm leading-relaxed">
+            <p className="font-semibold text-amber-800 dark:text-amber-300">
+              Email Contact Temporarily Unavailable
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              Our contact email addresses are currently experiencing a technical issue and are not receiving messages. Please reach out to us through Discord instead. We apologize for the inconvenience.
+            </p>
+          </div>
+        </div>
+        <Button asChild size="sm" className="shrink-0 bg-indigo-600 text-white hover:bg-indigo-700 font-semibold">
+          <a
+            href="https://discord.gg/7ZWckKU89J"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Contact via Discord
+            <ExternalLink className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </Button>
+      </div>
 
       {/* Hero Section */}
       <div className="mb-12 rounded-2xl border border-black/10 bg-gradient-to-br from-black/[0.04] to-indigo-400/[0.08] p-8 shadow-sm dark:border-white/10 dark:from-white/[0.08] dark:to-indigo-400/[0.05] sm:p-12">

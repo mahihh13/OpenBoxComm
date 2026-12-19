@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Privacy Policy',
   description: 'Privacy Policy for Open Box: how we collect, use, and protect your personal data under the DPDP Act 2023.',
-  alternates: { canonical: '/legal/privacy-policy' },
-}
+  path: '/legal/privacy-policy',
+})
 
 export default function PrivacyPolicyPage() {
   return (

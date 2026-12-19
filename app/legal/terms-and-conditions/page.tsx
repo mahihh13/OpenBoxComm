@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Terms & Conditions',
   description: 'Terms and Conditions for using the Open Box platform, website, Discord servers, and community services.',
-  alternates: { canonical: '/legal/terms-and-conditions' },
-}
+  path: '/legal/terms-and-conditions',
+})
 
 export default function TermsAndConditionsPage() {
   return (

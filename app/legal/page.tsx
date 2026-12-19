@@ -1,14 +1,18 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import Link from 'next/link'
 import { FileText, Shield, Cookie, BookOpen, RefreshCw, AlertCircle, CheckSquare, Calendar, Scale, ArrowRight } from 'lucide-react'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Legal Documents',
   description: 'Legal documents for Open Box: Terms, Privacy Policy, Community Rules, and more.',
-  alternates: { canonical: '/legal' },
-}
+  path: '/legal',
+  ogTag: 'Legal',
+  ogAccent: 'violet',
+})
 
 const legalDocs = [
   {
@@ -80,6 +84,7 @@ const legalDocs = [
 export default function LegalIndexPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Legal' }]} />
       {/* Hero Section */}
       <div className="mb-12 rounded-3xl border border-black/10 bg-gradient-to-br from-black/[0.04] to-violet-400/[0.08] p-8 shadow-sm dark:border-white/10 dark:from-white/[0.08] dark:to-violet-400/[0.05] sm:p-12">
         <div className="flex items-center gap-3 mb-6">

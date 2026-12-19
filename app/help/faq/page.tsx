@@ -1,17 +1,28 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import Link from 'next/link'
 import { FAQSearch } from '@/components/FAQSearch'
 import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'FAQ - Help Centre',
   description: 'Frequently asked questions about Open Box communities, Discord servers, and more.',
-  alternates: { canonical: '/help/faq' },
-}
+  path: '/help/faq',
+  ogTag: 'FAQ',
+  ogAccent: 'cyan',
+})
 
 export default function FAQPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Help', path: '/help' },
+          { name: 'FAQ' },
+        ]}
+      />
       <div className="mb-10 rounded-lg border border-white/10 bg-gradient-to-br from-white/[0.08] to-cyan-400/[0.05] p-8">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">Help center</p>
         <h1 className="mb-4">FAQ</h1>

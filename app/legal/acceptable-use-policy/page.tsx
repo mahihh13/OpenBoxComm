@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { AlertTriangle } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Acceptable Use Policy',
   description: 'Acceptable Use Policy for Open Box: permitted uses, prohibited conduct, and brand usage guidelines.',
-  alternates: { canonical: '/legal/acceptable-use-policy' },
-}
+  path: '/legal/acceptable-use-policy',
+})
 
 export default function AcceptableUsePolicyPage() {
   return (

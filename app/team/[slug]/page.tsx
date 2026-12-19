@@ -4,17 +4,22 @@ import Image from 'next/image'
 import { getTeamMember } from '@/lib/community-data'
 import { Button } from '@/components/ui/button'
 import { Github, Twitter, ArrowLeft, Instagram, Linkedin } from 'lucide-react'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const member = getTeamMember(slug)
   if (!member) return {}
 
-  return {
+  return generatePageMetadata({
     title: `${member.name} - Team`,
     description: member.bio,
-    alternates: { canonical: `/team/${slug}` },
-  }
+    path: `/team/${slug}`,
+    type: 'profile',
+    imageUrl: member.avatar,
+    imageAlt: member.name,
+  })
 }
 
 export default async function TeamMemberPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,6 +32,13 @@ export default async function TeamMemberPage({ params }: { params: Promise<{ slu
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Team', path: '/team' },
+          { name: member.name },
+        ]}
+      />
       <Link
         href="/team"
         className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"

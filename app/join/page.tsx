@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -11,11 +13,13 @@ import { Suspense } from 'react'
 import { ScrollToSection } from '@/components/ScrollToSection'
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Join the Community',
   description: 'Open Box is a free Discord community for developers, builders, gamers, and students. Pick a server and jump in.',
-  alternates: { canonical: '/join' },
-}
+  path: '/join',
+  ogTag: 'Join Open Box',
+  ogAccent: 'cyan',
+})
 
 const SOCIALS = [
   {
@@ -79,6 +83,10 @@ export default function JoinPage() {
 
       {/* Hero Section */}
       <section className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[{ name: 'Home', path: '/' }, { name: 'Join' }]}
+          className="flex justify-center"
+        />
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-500">
           <Sparkles className="h-3 w-3" />
           Free community

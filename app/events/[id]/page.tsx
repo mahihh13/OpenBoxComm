@@ -21,6 +21,8 @@ import { SponsorsMarquee, getSponsorGroupLabel } from '@/components/SponsorsMarq
 import { EventContentTabs } from '@/components/EventContentTabs'
 import { TTSPlayer } from '@/components/TTSPlayer'
 import { Sparkles } from 'lucide-react'
+import { generateEventSchema, generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 export function generateStaticParams() {
   return events.map((event) => ({ id: event.id }))
@@ -35,11 +37,20 @@ export async function generateMetadata({
   const event = getEvent(id)
   if (!event) return {}
 
-  return {
+  const formattedEventDate = new Date(event.date).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
+
+  return generatePageMetadata({
     title: `${event.name} Event`,
     description: event.description,
-    alternates: { canonical: `/events/${id}` },
-  }
+    path: `/events/${id}`,
+    ogTag: `Event • ${event.location}`,
+    ogMeta: formattedEventDate,
+    ogAccent: event.serverSlug === 'dev' ? 'emerald' : event.serverSlug === 'gg' ? 'rose' : 'cyan',
+  })
 }
 
 function getServerAccent(slug: string): string {
@@ -89,9 +100,20 @@ export default async function EventDetailPage({
   const sponsors = event.sponsors ?? []
   const heroSponsor = sponsors.length === 1 ? sponsors[0] : null
   const details = getEventDetails(event.id)
+  const eventSchema = generateEventSchema({
+    name: event.name,
+    description: event.description,
+    startDate: event.date,
+    location: event.location,
+    url: `/events/${event.id}`,
+  })
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden pb-24 tts-event-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
+      />
       {/* Ambient glow — dark mode only, invisible in light */}
       <div
         aria-hidden
@@ -99,6 +121,14 @@ export default async function EventDetailPage({
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Events', path: '/events' },
+            { name: event.name },
+          ]}
+          className="no-tts"
+        />
 
         {/* ── Back button ─────────────────────────────────────────────── */}
         <Button

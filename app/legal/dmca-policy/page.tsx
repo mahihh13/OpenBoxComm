@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Copyright & DMCA Policy',
   description: 'How Open Box handles copyright infringement claims under Indian law and the DMCA.',
-  alternates: { canonical: '/legal/dmca-policy' },
-}
+  path: '/legal/dmca-policy',
+})
 
 export default function DmcaPolicyPage() {
   return (

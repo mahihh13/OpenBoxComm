@@ -1,14 +1,18 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { CTASection } from '@/components/CTASection'
 import { Info, Users, Zap, Heart, CheckCircle2, ArrowUpRight } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'About the Community',
   description: 'Learn about Open Box, a people-focused network of communities for gamers, students, and creators. Free and open to everyone.',
-  alternates: { canonical: '/about' },
-}
+  path: '/about',
+  ogTag: 'About',
+  ogAccent: 'violet',
+})
 
 const servers = [
   { name: 'Jn.', status: 'Live', description: 'Main community hub and entry point.', color: 'bg-gray-500' },
@@ -21,6 +25,7 @@ const servers = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'About' }]} />
       {/* Hero Section */}
       <div className="mb-12 rounded-3xl border border-black/10 bg-gradient-to-br from-black/[0.04] to-violet-400/[0.08] p-5 shadow-sm dark:border-white/10 dark:from-white/[0.08] dark:to-violet-400/[0.05] sm:p-10 lg:p-16 overflow-hidden">
         <div className="flex items-center gap-2 mb-4">

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { AlertTriangle } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Community Rules',
   description: 'Community Rules for all Open Box spaces: Discord servers, website, events, and affiliated platforms.',
-  alternates: { canonical: '/legal/community-rules' },
-}
+  path: '/legal/community-rules',
+})
 
 export default function CommunityRulesPage() {
   return (

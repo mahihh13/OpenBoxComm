@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { events, getServer, servers } from '@/lib/community-data'
 import { ServerMemberPill } from '@/components/ServerMemberPill'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 // Server logo map
 const SERVER_LOGOS: Record<string, string> = {
@@ -34,11 +36,13 @@ export async function generateMetadata({
   const server = getServer(slug)
   if (!server || !server.isLive) return {}
 
-  return {
+  return generatePageMetadata({
     title: `${server.name} Discord Server`,
     description: `Join ${server.name} in Open Box: ${server.description}`,
-    alternates: { canonical: `/servers/${slug}` },
-  }
+    path: `/servers/${slug}`,
+    ogTag: 'Community',
+    ogAccent: slug === 'dev' ? 'emerald' : slug === 'gg' ? 'rose' : 'cyan',
+  })
 }
 
 export default async function ServerPage({
@@ -59,6 +63,13 @@ export default async function ServerPage({
       <div className={`relative overflow-hidden border-b border-border bg-gradient-to-br ${server.accent} p-px`}>
         <div className="relative bg-background/92 backdrop-blur-sm">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+            <Breadcrumbs
+              items={[
+                { name: 'Home', path: '/' },
+                { name: 'Communities', path: '/servers' },
+                { name: server.name },
+              ]}
+            />
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
 
               {/* Logo */}

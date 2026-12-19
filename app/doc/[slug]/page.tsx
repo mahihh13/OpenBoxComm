@@ -8,6 +8,8 @@ import { getDocContent } from '@/lib/docs'
 import { docs } from '@/lib/community-data'
 import { TableOfContents } from '@/components/TableOfContents'
 import { TTSPlayer } from '@/components/TTSPlayer'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 export async function generateStaticParams() {
   return docs.map((doc) => ({ slug: doc.slug }))
@@ -17,15 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const docMeta = docs.find(d => d.slug === slug)
   if (!docMeta) return {}
-  return {
+  return generatePageMetadata({
     title: slug === 'rules' ? 'Community Rules Guide' : docMeta.title,
     description: docMeta.description,
-    alternates: { canonical: `/doc/${slug}` },
-    openGraph: {
-      title: `${docMeta.title} - Open Box Docs`,
-      description: docMeta.description,
-    },
-  }
+    path: `/doc/${slug}`,
+    type: 'article',
+    ogTag: `Docs • ${docMeta.section}`,
+    ogAccent: 'lime',
+  })
 }
 
 export default async function DocPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -35,9 +36,19 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
   const docContent = getDocContent(slug)
   if (!docContent) notFound()
   const headings = docContent.sections.map(s => s.title)
+  const relatedDocs = docs
+    .filter((d) => d.section === docMeta.section && d.slug !== docMeta.slug)
+    .slice(0, 3)
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Documentation', path: '/doc' },
+          { name: docMeta.title },
+        ]}
+      />
       <div className="mb-6">
         <Button asChild variant="outline" className="group">
           <Link href="/doc">
@@ -90,6 +101,30 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
               </div>
             ))}
           </div>
+
+          {relatedDocs.length > 0 && (
+            <div className="mt-12 border-t border-border/50 pt-8">
+              <h3 className="mb-4 text-lg font-bold text-foreground">
+                More in {docMeta.section}
+              </h3>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {relatedDocs.map((rel) => (
+                  <Link
+                    key={rel.slug}
+                    href={`/doc/${rel.slug}`}
+                    className="group rounded-xl border border-border bg-card/50 p-4 transition-colors hover:border-lime-500/40"
+                  >
+                    <div className="font-semibold text-sm text-foreground group-hover:text-lime-500 transition-colors">
+                      {rel.title}
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+                      {rel.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="mt-12 border-t border-border/50 pt-8">
             <Button asChild variant="outline" className="group">

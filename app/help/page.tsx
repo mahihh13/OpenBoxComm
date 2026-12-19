@@ -7,6 +7,7 @@ import { HelpCircle, Search, Shield, MessageSquare, Info, Mail, ArrowDown } from
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { AskSuggestToggle } from '@/components/help/ask-suggest-toggle'
 import { useState } from 'react'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 export default function HelpPage() {
   const [activeSection, setActiveSection] = useState<string | null>(null)
@@ -23,6 +24,7 @@ export default function HelpPage() {
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Help' }]} />
         <div className="mb-12 rounded-2xl border border-black/10 bg-gradient-to-br from-black/[0.04] to-cyan-400/[0.08] p-8 shadow-sm dark:border-white/10 dark:from-white/[0.08] dark:to-cyan-400/[0.05] sm:p-12">
           <div className="mb-4 flex items-center gap-3">
             <HelpCircle className="h-8 w-8 text-cyan-500" />

@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { blogs } from '@/lib/community-data'
 import { BlogSearch } from '@/components/BlogSearch'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Community Blog',
   description: 'Community updates, building playbooks, event recaps, and practical notes from Open Box servers.',
-  alternates: { canonical: '/blogs' },
-}
+  path: '/blogs',
+  ogTag: 'Blog',
+  ogAccent: 'pink',
+})
 
 
 export default async function BlogsPage({ searchParams }: { searchParams: Promise<{ server?: string }> }) {
@@ -21,6 +25,7 @@ export default async function BlogsPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Blog' }]} />
       <div className="mb-10 rounded-xl border border-black/10 bg-gradient-to-br from-black/[0.04] to-pink-400/[0.08] p-8 shadow-sm dark:border-white/10 dark:from-white/[0.08] dark:to-pink-400/[0.06]">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-pink-600 dark:text-pink-300">Field notes</p>
         <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-foreground lg:text-5xl">Blogs</h1>

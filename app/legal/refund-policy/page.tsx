@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Refund Policy',
   description: 'Refund Policy for Open Box: how we handle refund requests for Patreon, UPI, and other payment channels.',
-  alternates: { canonical: '/legal/refund-policy' },
-}
+  path: '/legal/refund-policy',
+})
 
 export default function RefundPolicyPage() {
   return (

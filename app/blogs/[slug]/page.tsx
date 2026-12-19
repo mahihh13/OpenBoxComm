@@ -8,6 +8,8 @@ import { blogs, getBlog, getTeamMember } from '@/lib/community-data'
 import { getBlogContent, type BlogContentPart } from '@/lib/Blog'
 import { TTSPlayer } from '@/components/TTSPlayer'
 import { SITE_URL } from '@/lib/constants'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 export function generateStaticParams() {
   return blogs
@@ -19,17 +21,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const post = getBlog(slug)
   if (!post) return {}
-  return {
+  const author = getTeamMember(post.authorId)
+  return generatePageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/blogs/${slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      publishedTime: post.date,
-    },
-  }
+    path: `/blogs/${slug}`,
+    type: 'article',
+    publishedTime: post.date,
+    authors: author ? [author.name] : undefined,
+    ogTag: post.category === 'dbw' ? 'Weekly Update' : `${post.server} • Blog`,
+    ogMeta: `${author ? `By ${author.name} • ` : ''}${post.date}`,
+    ogAccent: 'pink',
+  })
 }
 
 function initials(name: string) {
@@ -127,6 +130,14 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
+      />
+
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blogs' },
+          { name: post.title },
+        ]}
       />
 
       <Link

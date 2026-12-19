@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { AlertTriangle } from 'lucide-react'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Event Policy',
   description: 'Event Policy for Open Box: rules, conduct, cancellations, and terms for all Open Box events.',
-  alternates: { canonical: '/legal/event-policy' },
-}
+  path: '/legal/event-policy',
+})
 
 export default function EventPolicyPage() {
   return (

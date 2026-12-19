@@ -7,6 +7,7 @@ import { MasterCalendar } from '@/components/MasterCalendar'
 import { CTASection } from '@/components/CTASection'
 import { ImportantNoticeMarquee } from '@/components/ImportantNoticeMarquee'
 import { SITE_URL } from '@/lib/constants'
+import { generateFAQSchema } from '@/lib/seo'
 import {
   ArrowRight,
   Sparkles,
@@ -25,9 +26,9 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Open Box Community | Free Discord for Developers, Gamers & Students',
+    absolute: 'Open Box | Multi-Community Platform for Developers, Gamers & Students',
   },
-  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
+  description: 'Open Box is a global multi-community platform bringing together developers, programmers, students, gamers, creators and curious minds to connect, collaborate, share knowledge and discover communities.',
   keywords: [
     'Open Box',
     'Open Box Community',
@@ -37,11 +38,8 @@ export const metadata: Metadata = {
     'student tech community',
     'free Discord server',
     'peer connections',
-    'developers discord',
-    'gamers discord',
-    'yes',
   ],
-  alternates: { canonical: '/' },
+  alternates: { canonical: SITE_URL },
 }
 
 const jsonLd = {
@@ -51,13 +49,31 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/#webpage`,
       url: SITE_URL,
-      name: 'Open Box Community | Free Discord for Developers, Gamers & Students',
-      description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
+      name: 'Open Box | Multi-Community Platform for Developers, Gamers & Students',
+      description: 'Open Box is a global multi-community platform bringing together developers, programmers, students, gamers, creators and curious minds to connect, collaborate, share knowledge and discover communities.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en',
     },
+    generateFAQSchema([
+      {
+        question: 'What is Open Box?',
+        answer: 'Open Box is a free multi-server Discord community platform for developers, gamers, and students. It offers specialized servers for coding collaboration, gaming sessions, and study groups.',
+      },
+      {
+        question: 'How to join Open Box?',
+        answer: 'You can join Open Box by visiting openboxcomm.in/join or choosing a server from our directory. Click any server invite link to connect with our Discord community instantly.',
+      },
+      {
+        question: 'Is Open Box free to join?',
+        answer: 'Yes, Open Box is 100% free to join with no subscription fees, hidden charges, or gatekeeping for developers, gamers, and students.',
+      },
+      {
+        question: 'Who is Open Box for?',
+        answer: 'Open Box is built for developers, coders, gamers, students, and tech enthusiasts looking to collaborate, play together, and grow their skills.',
+      },
+    ]),
   ],
 }
 

@@ -1,19 +1,24 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import Link from 'next/link'
 import Image from 'next/image'
 import { teamMembers } from '@/lib/community-data'
 import { Github, Twitter, Instagram, ArrowUpRight } from 'lucide-react'
 
 export const metadata: Metadata = {
+  ...generatePageMetadata({
+    title: 'Meet the Open Box Team',
+    description: 'Meet the people behind Open Box, a free Discord community network for developers, gamers and students.',
+    path: '/team',
+  }),
   title: { absolute: 'Meet the Open Box Team | Founders Mahi HH and Rohith' },
-  description:
-    'Meet the people behind Open Box, a free Discord community network for developers, gamers and students.',
-  alternates: { canonical: '/team' },
 }
 
 export default function TeamPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Team' }]} />
       {/* ── Hero ───────────────────────────────────────────── */}
       <div className="relative mb-20 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-cyan-950/40 via-background to-violet-950/30 px-6 py-16 text-center sm:px-12 sm:py-20">
         {/* decorative dots */}
