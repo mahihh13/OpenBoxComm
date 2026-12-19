@@ -25,7 +25,7 @@ export const blogContents: Record<string, Array<string | BlogContentBlock>> = {
       heading: 'What made this year good',
       paragraphs: [
         [
-          'OpenBox started as a place for developers, builders, gamers, and students in India to connect, learn, and make things together. It is free, and it stays free. Every server, from Junction to Dev, and GG, runs because members show up and help each other.',
+          'OpenBox started as a place for developers, builders, gamers, and students to connect, learn, and make things together. It is free, and it stays free. Every server, from Junction to Dev, and GG, runs because members show up and help each other.',
         ],
         [
           'We are not going to throw numbers at you today. The real wins are the small ones. Someone fixing a stranger\'s bug at midnight. A student asking a question without feeling dumb. A random group chat turning into an actual project.',
@@ -93,7 +93,7 @@ export const blogContents: Record<string, Array<string | BlogContentBlock>> = {
   ],
   'why-we-kept-it-free': [
     'Open Box has been free since the beginning. Not free with a catch, not free until we figure out monetisation. Free as the default, with optional support tiers for people who want to contribute.',
-    'The decision was not complicated. Communities that charge for entry tend to become communities for people who can pay. We did not want that. The whole point was to build something accessible for students and early-career folks in India, and putting a paywall at the door would have killed that immediately.',
+    'The decision was not complicated. Communities that charge for entry tend to become communities for people who can pay. We did not want that. The whole point was to build something accessible for students and early-career folks, and putting a paywall at the door would have killed that immediately.',
     'There is also a practical reason. When people pay to be somewhere, they expect a return on that. They come in with expectations the community might not meet yet. When people join for free, they come in curious. That is a much better starting energy.',
     'The supporter tiers exist because running a community has real costs. Hosting, tools, bots, the website, event overhead. NPC, Rookie, GOAT, and Legend are for people who want to chip in and get something back for it. But they are optional, and the community works without them.',
     'We have never run ads. We have never done a paid promotion. We have never let a brand pay to reach our members. That is not a stance we have to take because we have found other funding. It is just not something we want to do. The servers are for the people in them.',

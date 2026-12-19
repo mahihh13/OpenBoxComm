@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Contact the Team',
   description: 'Get in touch with the Open Box team. Reach us by email, Discord, or through our contact form.',
   openGraph: {
-    title: 'Contact Us — Open Box',
+    title: 'Contact Us - Open Box',
     description: 'Get in touch with the Open Box team via email, Discord, or our contact form.',
   },
   alternates: { canonical: '/contact-us' },

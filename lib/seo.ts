@@ -10,8 +10,8 @@ import { SITE_URL } from '@/lib/constants'
  * Standard metadata defaults
  */
 export const defaultMetadata = {
-  title: 'Open Box Community | Free Discord for Developers, Gamers & Students in India',
-  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.',
+  title: 'Open Box Community | Free Discord for Developers, Gamers & Students',
+  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
   keywords: ['Open Box', 'Discord community', 'gaming', 'development', 'learning', 'networking'],
   baseUrl: SITE_URL,
 }

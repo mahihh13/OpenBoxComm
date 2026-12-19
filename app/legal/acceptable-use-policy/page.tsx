@@ -4,7 +4,7 @@ import { AlertTriangle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Acceptable Use Policy',
-  description: 'Acceptable Use Policy for Open Box — permitted uses, prohibited conduct, and brand usage guidelines.',
+  description: 'Acceptable Use Policy for Open Box: permitted uses, prohibited conduct, and brand usage guidelines.',
   alternates: { canonical: '/legal/acceptable-use-policy' },
 }
 
@@ -15,7 +15,7 @@ export default function AcceptableUsePolicyPage() {
       <p className="text-sm text-muted-foreground mb-8">Last updated: 07/07/2026</p>
 
       <p>
-        This Acceptable Use Policy (&quot;AUP&quot;) governs how you may use any Open Box platform — including the
+        This Acceptable Use Policy (&quot;AUP&quot;) governs how you may use any Open Box platform, including the
         website at <strong>openboxcomm.in</strong>, all Discord servers, official social media accounts, all events, and
         any other service operated under the Open Box brand. This AUP forms part of our{' '}
         <Link href="/legal/terms-and-conditions" className="underline hover:text-foreground transition-colors">Terms &amp; Conditions</Link>.

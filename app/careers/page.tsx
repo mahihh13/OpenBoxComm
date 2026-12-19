@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
     title: 'Careers',
-    description: 'Explore community roles and opportunities to help build Open Box, a free Discord network in India.',
+    description: 'Explore community roles and opportunities to help build Open Box, a free Discord network.',
     alternates: { canonical: '/careers' },
 }
 
@@ -24,19 +24,19 @@ export default function CareersPage() {
                 {
                     id: 'content-creator',
                     title: 'Content Creator / Reels Producer',
-                    type: 'Part-time / Remote (India)',
+                    type: 'Part-time / Remote',
                     tagline: 'Create engaging short-form content that captures the Open Box vibe for Instagram and TikTok.',
                 },
                 {
                     id: 'community-manager',
                     title: 'Community Manager',
-                    type: 'Part-time / Remote (India)',
+                    type: 'Part-time / Remote',
                     tagline: 'Lead community engagement on Discord, nurture relationships, and ensure members feel valued.',
                 },
                 {
                     id: 'social-strategist',
                     title: 'Social Strategist',
-                    type: 'Part-time / Remote (India)',
+                    type: 'Part-time / Remote',
                     tagline: 'Own the social media strategy, planning, and analytics to drive growth across all platforms.',
                 }
             ]
@@ -52,19 +52,19 @@ export default function CareersPage() {
                 {
                     id: 'growth-marketer',
                     title: 'Growth & Performance Marketer',
-                    type: 'Part-time / Remote (India)',
+                    type: 'Part-time / Remote',
                     tagline: 'Execute data-driven campaigns to acquire users, drive conversions, and optimize marketing funnels.',
                 },
                 {
                     id: 'brand-marketer',
                     title: 'Brand Marketer',
-                    type: 'Part-time / Remote (India)',
+                    type: 'Part-time / Remote',
                     tagline: 'Shape Open Box\'s brand narrative, positioning, and storytelling across all touchpoints.',
                 },
                 {
                     id: 'partnerships-manager',
                     title: 'Partnerships Manager',
-                    type: 'Part-time / Remote (India)',
+                    type: 'Part-time / Remote',
                     tagline: 'Identify, negotiate, and manage strategic partnerships with sponsors, colleges, and creators.',
                 }
             ]
@@ -106,7 +106,7 @@ export default function CareersPage() {
                     </h1>
 
                     <p className="text-sm text-muted-foreground leading-relaxed sm:text-base lg:text-lg">
-                        At Open Box, we build high-signal, high-vibe spaces for gaming, development, learning, and connection. Come help us build and scale India's ultimate Discord-centric community platform.
+                        At Open Box, we build high-signal, high-vibe spaces for gaming, development, learning, and connection. Come help us build and scale an open Discord-centric community platform.
                     </p>
                 </div>
             </div>
@@ -115,7 +115,7 @@ export default function CareersPage() {
             <div className="mb-8 flex flex-col items-start justify-between border-b border-zinc-200 dark:border-zinc-800 pb-5 md:flex-row md:items-center">
                 <div>
                     <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Active Openings</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">Find your next role. All positions are part-time and fully remote within India.</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Find your next role. All positions are part-time and fully remote.</p>
                 </div>
             </div>
 

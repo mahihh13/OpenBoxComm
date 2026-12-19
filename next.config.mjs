@@ -133,6 +133,25 @@ const nextConfig = {
       { source: '/server', destination: '/servers', permanent: true },
       { source: '/servs', destination: '/servers', permanent: true },
 
+      // Direct server name shortcuts (/server_name -> /servers/[slug])
+      { source: '/jn', destination: '/servers/jn', permanent: true },
+      { source: '/junction', destination: '/servers/jn', permanent: true },
+      { source: '/ob-jn', destination: '/servers/jn', permanent: true },
+      { source: '/objn', destination: '/servers/jn', permanent: true },
+      { source: '/ob-junction', destination: '/servers/jn', permanent: true },
+      { source: '/servers/junction', destination: '/servers/jn', permanent: true },
+
+      { source: '/dev', destination: '/servers/dev', permanent: true },
+      { source: '/ob-dev', destination: '/servers/dev', permanent: true },
+      { source: '/obdev', destination: '/servers/dev', permanent: true },
+      { source: '/servers/ob-dev', destination: '/servers/dev', permanent: true },
+
+      { source: '/gg', destination: '/servers/gg', permanent: true },
+      { source: '/ob-gg', destination: '/servers/gg', permanent: true },
+      { source: '/obgg', destination: '/servers/gg', permanent: true },
+      { source: '/gaming', destination: '/servers/gg', permanent: true },
+      { source: '/servers/ob-gg', destination: '/servers/gg', permanent: true },
+
       // Events page (note: /event* routes except /legal/event)
       { source: '/event/:slug', destination: '/events/:slug', permanent: true },
       { source: '/eventss', destination: '/events', permanent: true },

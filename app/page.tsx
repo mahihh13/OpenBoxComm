@@ -25,20 +25,20 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Open Box Community | Free Discord for Developers, Gamers & Students in India',
+    absolute: 'Open Box Community | Free Discord for Developers, Gamers & Students',
   },
-  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.',
+  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
   keywords: [
     'Open Box',
     'Open Box Community',
-    'Discord community India',
+    'Discord community',
     'developer community',
-    'gaming server India',
+    'gaming server',
     'student tech community',
     'free Discord server',
     'peer connections',
-    'indian developers discord',
-    'indian gamers discord',
+    'developers discord',
+    'gamers discord',
     'yes',
   ],
   alternates: { canonical: '/' },
@@ -51,12 +51,12 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/#webpage`,
       url: SITE_URL,
-      name: 'Open Box Community | Free Discord for Developers, Gamers & Students in India',
-      description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.',
+      name: 'Open Box Community | Free Discord for Developers, Gamers & Students',
+      description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
-      inLanguage: 'en-IN',
+      inLanguage: 'en',
     },
   ],
 }
@@ -88,7 +88,7 @@ export default function Home() {
 
             {/* Key Takeaway & Hero Summary */}
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              Open Box is a free, multi-server Discord platform connecting developers, coders, gamers, and students across India. It brings together dedicated server hubs for collaborative projects, gaming sessions, skill development, study, and peer connections, all without entry barriers. Just find the community that fits and jump in.
+              Open Box is a free, multi-server Discord platform connecting developers, coders, gamers, and students. It brings together dedicated server hubs for collaborative projects, gaming sessions, skill development, study, and peer connections, all without entry barriers. Just find the community that fits and jump in.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -167,7 +167,7 @@ export default function Home() {
           <div className="max-w-3xl mb-12">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">What is Open Box?</h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Open Box is a free multi-server Discord community for developers, gamers, and students in India. We bring together passionate builders, competitive gamers, and ambitious learners across dedicated server hubs. Members get access to active project collaboration, gaming voice channels, peer mentorship, and regular community events.
+              Open Box is a free multi-server Discord community for developers, gamers, and students. We bring together passionate builders, competitive gamers, and ambitious learners across dedicated server hubs. Members get access to active project collaboration, gaming voice channels, peer mentorship, and regular community events.
             </p>
           </div>
 
@@ -189,7 +189,7 @@ export default function Home() {
               </div>
               <h3 className="font-bold text-lg text-foreground mb-2">Gaming & LFG</h3>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Connect with gamers across India for casual multiplayer sessions, competitive squads, and tournaments.
+                Connect with gamers for casual multiplayer sessions, competitive squads, and tournaments.
               </p>
             </div>
 
@@ -278,7 +278,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Frequently Asked Questions</h2>
             <p className="mt-3 text-muted-foreground text-base max-w-2xl mx-auto">
-              Quick answers to common questions about the Open Box Discord community in India.
+              Quick answers to common questions about the Open Box Discord community.
             </p>
           </div>
 
@@ -286,7 +286,7 @@ export default function Home() {
             <div className="rounded-xl border border-border bg-background p-6">
               <h3 className="font-bold text-lg text-foreground mb-2">What is Open Box?</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Open Box is a free multi-server Discord community platform for developers, gamers, and students in India. It offers specialized servers for coding collaboration, gaming sessions, and study groups.
+                Open Box is a free multi-server Discord community platform for developers, gamers, and students. It offers specialized servers for coding collaboration, gaming sessions, and study groups.
               </p>
             </div>
 
@@ -307,7 +307,7 @@ export default function Home() {
             <div className="rounded-xl border border-border bg-background p-6">
               <h3 className="font-bold text-lg text-foreground mb-2">Who is Open Box for?</h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Open Box is built for developers, coders, gamers, students, and tech enthusiasts in India looking to collaborate, play together, and grow their skills.
+                Open Box is built for developers, coders, gamers, students, and tech enthusiasts looking to collaborate, play together, and grow their skills.
               </p>
             </div>
           </div>

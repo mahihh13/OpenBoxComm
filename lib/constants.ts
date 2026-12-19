@@ -1,7 +1,7 @@
 import { SITE_URL } from './site-url.mjs'
 
 export const SITE_NAME = 'Open Box'
-export const SITE_DESCRIPTION = 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.'
+export const SITE_DESCRIPTION = 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.'
 export { SITE_URL }
 
 export const DISCORD_INVITE_MAIN = process.env.NEXT_PUBLIC_DISCORD_INVITE_MAIN || 'https://discord.gg/7ZWckKU89J'

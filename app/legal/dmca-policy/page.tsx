@@ -14,7 +14,7 @@ export default function DmcaPolicyPage() {
 
       <p>
         Open Box respects intellectual property rights and expects all users and community members to do the
-        same. This policy applies across the entire Open Box umbrella — including <strong>openboxcomm.in</strong>,
+        same. This policy applies across the entire Open Box umbrella, including <strong>openboxcomm.in</strong>,
         all Discord servers, our social media accounts on X, Instagram, and YouTube, and any other platforms we operate.
       </p>
       <p>It is governed by the following laws:</p>
@@ -23,13 +23,13 @@ export default function DmcaPolicyPage() {
           <a href="https://www.indiacode.nic.in/bitstream/123456789/1367/1/a1957-14.pdf" target="_blank" rel="noopener noreferrer">
             Copyright Act, 1957
           </a>{' '}
-          — protects intellectual property rights in creative works.
+          : protects intellectual property rights in creative works.
         </li>
         <li>
           <a href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf" target="_blank" rel="noopener noreferrer">
             Information Technology Act, 2000
           </a>{' '}
-          — India&apos;s primary cyber law with safe harbour protections for intermediaries.
+          : India&apos;s primary cyber law with safe harbour protections for intermediaries.
         </li>
       </ul>
 

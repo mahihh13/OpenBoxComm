@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
   title: 'Community Events',
-  description: 'Discover online and in-person events hosted by Open Box for developers, gamers and students in India.',
+  description: 'Discover online and in-person events hosted by Open Box for developers, gamers and students.',
   alternates: { canonical: '/events' },
 }
 

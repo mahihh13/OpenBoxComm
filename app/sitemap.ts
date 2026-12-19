@@ -31,15 +31,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/legal/cookie-policy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
   ]
 
-  // 2. Dynamic servers pages (/servers/[slug])
-  const serverRoutes: MetadataRoute.Sitemap = servers
-    .filter((s) => s.isLive)
-    .map((s) => ({
-      url: `${SITE_URL}/servers/${s.slug}`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    }))
+  // 2. Dynamic servers pages (/servers/[slug]) and root server shortcuts (/[slug])
+  const liveServers = servers.filter((s) => s.isLive)
+
+  const serverRoutes: MetadataRoute.Sitemap = liveServers.map((s) => ({
+    url: `${SITE_URL}/servers/${s.slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }))
+
+  const serverShortcutRoutes: MetadataRoute.Sitemap = liveServers.map((s) => ({
+    url: `${SITE_URL}/${s.slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }))
 
   // 3. Dynamic events pages (/events/[id])
   const eventRoutes: MetadataRoute.Sitemap = events.map((e) => ({
@@ -78,6 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...serverRoutes,
+    ...serverShortcutRoutes,
     ...eventRoutes,
     ...blogRoutes,
     ...docRoutes,

@@ -12,6 +12,7 @@ import { ConsentBanner } from '@/components/ConsentBanner'
 import { SecurityGuard } from '@/components/SecurityGuard'
 import { WhatsNewTab } from '@/components/WhatsNewTab'
 import { UpdateBanner } from '@/components/UpdateBanner'
+import { SurveyBanner } from '@/components/SurveyBanner'
 import { Inter, Syne } from 'next/font/google'
 import { SITE_URL } from '@/lib/constants'
 import { socialProfiles } from '@/lib/seo'
@@ -32,11 +33,11 @@ const syne = Syne({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Open Box Community | Free Discord for Developers, Gamers & Students in India',
+    default: 'Open Box Community | Free Discord for Developers, Gamers & Students',
     template: '%s | Open Box',
   },
-  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.',
-  keywords: ['Open Box', 'Open Box Community', 'Discord community India', 'developer community India', 'gaming community India', 'student community India', 'free Discord community'],
+  description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
+  keywords: ['Open Box', 'Open Box Community', 'Discord community', 'developer community', 'gaming community', 'student community', 'free Discord community'],
   authors: [{ name: 'Open Box', url: SITE_URL }],
   creator: 'Open Box',
   icons: {
@@ -45,18 +46,18 @@ export const metadata: Metadata = {
     shortcut: '/images/OB.png',
   },
   openGraph: {
-    title: 'Open Box Community | Free Discord for Developers, Gamers & Students in India',
-    description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.',
+    title: 'Open Box Community | Free Discord for Developers, Gamers & Students',
+    description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
     url: SITE_URL,
     siteName: 'Open Box',
     images: [{ url: `${SITE_URL}/images/og-default.png`, width: 1200, height: 630, alt: 'Open Box Community' }],
-    locale: 'en_IN',
+    locale: 'en',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Open Box Community | Free Discord for Developers, Gamers & Students in India',
-    description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students in India. Explore Junction, OB Dev and OB GG, and join events.',
+    title: 'Open Box Community | Free Discord for Developers, Gamers & Students',
+    description: 'Join Open Box, a free multi-server Discord community for developers, gamers and students. Explore Junction, OB Dev and OB GG, and join events.',
     images: ['/images/og-default.png'],
     site: '@Openboxcomm',
     creator: '@Openboxcomm',
@@ -73,7 +74,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: 'Open Box',
       alternateName: 'Open Box Community',
-      description: 'A free multi-server Discord community for developers, gamers and students in India.',
+      description: 'A free multi-server Discord community for developers, gamers and students.',
       url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/OB.png`, width: 512, height: 512 },
       image: { '@type': 'ImageObject', url: `${SITE_URL}/images/og-default.png`, width: 1200, height: 630 },
@@ -85,7 +86,6 @@ const jsonLd = {
         url: `${SITE_URL}/contact-us`,
       },
       foundingDate: '2021-01-01',
-      areaServed: 'IN',
       knowsAbout: ['Gaming', 'Software Development', 'Community Building', 'Education'],
     },
     {
@@ -93,7 +93,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'Open Box',
-      description: 'A free multi-server Discord community for developers, gamers and students in India.',
+      description: 'A free multi-server Discord community for developers, gamers and students.',
       publisher: { '@id': `${SITE_URL}/#organization` },
       potentialAction: {
         '@type': 'SearchAction',
@@ -160,7 +160,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <ScrollToTop />
           <LoadingScreen />
           <Navbar />
-          <main className="pt-16 min-h-screen">{children}</main>
+          <main className="pt-16 min-h-screen">
+            <SurveyBanner />
+            {children}
+          </main>
           <WhatsNewTab />
           <Footer />
           <ConsentBanner />

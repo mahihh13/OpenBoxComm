@@ -7,7 +7,7 @@ import { Github, Twitter, Instagram, ArrowUpRight } from 'lucide-react'
 export const metadata: Metadata = {
   title: { absolute: 'Meet the Open Box Team | Founders Mahi HH and Rohith' },
   description:
-    'Meet the people behind Open Box, a free Discord community network for developers, gamers and students in India.',
+    'Meet the people behind Open Box, a free Discord community network for developers, gamers and students.',
   alternates: { canonical: '/team' },
 }
 
