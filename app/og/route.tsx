@@ -1,7 +1,16 @@
 import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-export const runtime = 'edge'
+let cachedLogoDataUri: string | null = null
+
+async function getLogoDataUri(): Promise<string> {
+  if (cachedLogoDataUri) return cachedLogoDataUri
+  const file = await readFile(join(process.cwd(), 'public', 'images', 'OB.png'))
+  cachedLogoDataUri = `data:image/png;base64,${file.toString('base64')}`
+  return cachedLogoDataUri
+}
 
 const ACCENTS: Record<string, { badgeBg: string; badgeBorder: string; badgeText: string; glow: string }> = {
   pink: {
@@ -54,6 +63,7 @@ function truncate(text: string, max: number): string {
 }
 
 export async function GET(request: NextRequest) {
+  const logoSrc = await getLogoDataUri()
   const { searchParams } = request.nextUrl
   const title = truncate(searchParams.get('title') || 'Open Box Community', 90)
   const tag = truncate(searchParams.get('tag') || '', 36)
@@ -112,25 +122,19 @@ export async function GET(request: NextRequest) {
             width: '100%',
           }}
         >
-          <div
+          <img
+            src={logoSrc}
+            alt="Open Box"
+            width={56}
+            height={56}
             style={{
-              width: 52,
-              height: 52,
-              borderRadius: 14,
-              backgroundColor: '#000000',
-              border: '1px solid rgba(255,255,255,0.2)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 21,
-              fontWeight: 800,
-              color: '#ffffff',
-              letterSpacing: '-0.04em',
+              width: 56,
+              height: 56,
+              borderRadius: 12,
+              objectFit: 'contain',
             }}
-          >
-            OB
-          </div>
-          <span style={{ fontSize: 26, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.02em' }}>
+          />
+          <span style={{ fontSize: 28, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.02em' }}>
             Open Box
           </span>
         </div>
