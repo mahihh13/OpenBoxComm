@@ -56,17 +56,12 @@ function truncate(text: string, max: number): string {
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl
   const title = truncate(searchParams.get('title') || 'Open Box Community', 90)
-  const subtitle = truncate(
-    searchParams.get('subtitle') ||
-      'Multi-community platform for developers, programmers, students, gamers, and creators.',
-    160
-  )
   const tag = truncate(searchParams.get('tag') || '', 36)
   const meta = truncate(searchParams.get('meta') || '', 60)
   const accentKey = searchParams.get('accent') || 'cyan'
   const palette = ACCENTS[accentKey] ?? ACCENTS.cyan
 
-  const titleFontSize = title.length > 55 ? 46 : title.length > 35 ? 54 : 62
+  const titleFontSize = title.length > 55 ? 48 : title.length > 35 ? 56 : 64
 
   return new ImageResponse(
     (
@@ -108,63 +103,40 @@ export async function GET(request: NextRequest) {
           }}
         />
 
-        {/* Top row: Brand + Tag pill */}
+        {/* Top left: logo + name */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
+            gap: 16,
             width: '100%',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 12,
-                backgroundColor: '#141414',
-                border: '1px solid rgba(255,255,255,0.16)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: 20,
-                fontWeight: 800,
-                color: '#ffffff',
-                letterSpacing: '-0.04em',
-              }}
-            >
-              OB
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: 22, fontWeight: 700, color: '#ffffff' }}>Open Box</span>
-              <span style={{ fontSize: 15, color: '#a3a3a3' }}>openboxcomm.in</span>
-            </div>
+          <div
+            style={{
+              width: 52,
+              height: 52,
+              borderRadius: 14,
+              backgroundColor: '#000000',
+              border: '1px solid rgba(255,255,255,0.2)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 21,
+              fontWeight: 800,
+              color: '#ffffff',
+              letterSpacing: '-0.04em',
+            }}
+          >
+            OB
           </div>
-
-          {tag && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                padding: '10px 20px',
-                borderRadius: 9999,
-                backgroundColor: palette.badgeBg,
-                border: `1px solid ${palette.badgeBorder}`,
-                color: palette.badgeText,
-                fontSize: 18,
-                fontWeight: 700,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
-              }}
-            >
-              {tag}
-            </div>
-          )}
+          <span style={{ fontSize: 26, fontWeight: 700, color: '#ffffff', letterSpacing: '-0.02em' }}>
+            Open Box
+          </span>
         </div>
 
-        {/* Center: Title & Subtitle */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 1020 }}>
+        {/* Middle: Title + Tag below */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 22, maxWidth: 1020 }}>
           <div
             style={{
               fontSize: titleFontSize,
@@ -176,21 +148,30 @@ export async function GET(request: NextRequest) {
           >
             {title}
           </div>
-          {subtitle && (
-            <div
-              style={{
-                fontSize: 24,
-                lineHeight: 1.4,
-                color: '#a3a3a3',
-                maxWidth: 960,
-              }}
-            >
-              {subtitle}
+          {tag && (
+            <div style={{ display: 'flex' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '10px 22px',
+                  borderRadius: 9999,
+                  backgroundColor: palette.badgeBg,
+                  border: `1px solid ${palette.badgeBorder}`,
+                  color: palette.badgeText,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                {tag}
+              </div>
             </div>
           )}
         </div>
 
-        {/* Bottom row: Meta + divider */}
+        {/* Bottom: left = date (when provided), right = openboxcomm.in */}
         <div
           style={{
             display: 'flex',
@@ -199,12 +180,12 @@ export async function GET(request: NextRequest) {
             borderTop: '1px solid rgba(255,255,255,0.12)',
             paddingTop: 22,
             width: '100%',
-            fontSize: 18,
+            fontSize: 20,
             color: '#a3a3a3',
           }}
         >
-          <span>{meta || 'Connect, collaborate, and learn together'}</span>
-          <span style={{ color: palette.badgeText, fontWeight: 600 }}>Open Box Community</span>
+          <span>{meta}</span>
+          <span style={{ color: '#e5e5e5', fontWeight: 600 }}>openboxcomm.in</span>
         </div>
       </div>
     ),

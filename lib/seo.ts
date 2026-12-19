@@ -81,7 +81,6 @@ export function generatePageMetadata(config: {
       : `${SITE_URL}${imageUrl}`
     : buildOgImageUrl({
         title,
-        subtitle: description,
         tag: ogTag,
         meta: ogMeta,
         accent: ogAccent,

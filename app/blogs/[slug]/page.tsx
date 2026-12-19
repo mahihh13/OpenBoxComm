@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     publishedTime: post.date,
     authors: author ? [author.name] : undefined,
     ogTag: post.category === 'dbw' ? 'Weekly Update' : `${post.server} • Blog`,
-    ogMeta: `${author ? `By ${author.name} • ` : ''}${post.date}`,
+    ogMeta: post.date,
     ogAccent: 'pink',
   })
 }
