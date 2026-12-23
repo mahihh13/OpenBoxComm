@@ -4,29 +4,32 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Github, Twitter, Instagram, Linkedin, Calendar, Clock } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { blogs, getBlog, getTeamMember } from '@/lib/community-data'
+import { getBlog, getPublishedBlogs, getTeamMember, isBlogPublished } from '@/lib/community-data'
 import { getBlogContent, type BlogContentPart } from '@/lib/Blog'
 import { TTSPlayer } from '@/components/TTSPlayer'
 import { SITE_URL } from '@/lib/constants'
 import { generatePageMetadata } from '@/lib/seo'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 
+export const revalidate = 3600
+
 export function generateStaticParams() {
-  return blogs
-    .filter((blog: any) => blog.category !== 'dbw')
-    .map((blog) => ({ slug: blog.slug }))
+  return getPublishedBlogs().map((blog) => ({ slug: blog.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = getBlog(slug)
-  if (!post) return {}
-  const author = getTeamMember(post.authorId)
+  if (!post || !isBlogPublished(post)) return {}
+  const author = post.authorId ? getTeamMember(post.authorId) : undefined
   return generatePageMetadata({
-    title: post.title,
-    description: post.excerpt,
+    title: post.seoTitle || post.title,
+    description: post.metaDescription || post.excerpt,
+    keywords: post.tags,
     path: `/blogs/${slug}`,
     type: 'article',
+    imageUrl: post.coverImage,
+    imageAlt: post.imageAlt || post.title,
     publishedTime: post.date,
     authors: author ? [author.name] : undefined,
     ogTag: post.category === 'dbw' ? 'Weekly Update' : `${post.server} • Blog`,
@@ -61,14 +64,14 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   const post = getBlog(slug)
   const content = getBlogContent(slug)
 
-  if (!post || (post as any).category === 'dbw') notFound()
+  if (!post || !isBlogPublished(post)) notFound()
 
   const author = post.authorId ? getTeamMember(post.authorId) : undefined
 
   // Same server first, then fill with the most recent other posts.
-  const relatedPosts = blogs
-    .filter((b: any) => b.slug !== post.slug && b.category !== 'dbw')
-    .sort((a: any, b: any) => {
+  const relatedPosts = getPublishedBlogs()
+    .filter((b) => b.slug !== post.slug)
+    .sort((a, b) => {
       const aMatch = a.server === post.server ? 0 : 1
       const bMatch = b.server === post.server ? 0 : 1
       if (aMatch !== bMatch) return aMatch - bMatch
@@ -83,19 +86,16 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     year: 'numeric',
   })
 
-  // NOTE: this is a synthetic "modified" date (publish + 1 day), not a real edit
-  // timestamp. Kept for the existing JSON-LD contract, but no longer shown in the
-  // UI since surfacing a fake "Last Updated" to readers is misleading.
-  const modifiedDate = new Date(publishDate)
-  modifiedDate.setDate(modifiedDate.getDate() + 1)
-
   const jsonLdSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description: post.metaDescription || post.excerpt,
+    ...(post.coverImage
+      ? { image: post.coverImage.startsWith('http') ? post.coverImage : `${SITE_URL}${post.coverImage}` }
+      : {}),
     datePublished: post.date,
-    dateModified: modifiedDate.toISOString().split('T')[0],
+    ...(post.modifiedDate ? { dateModified: post.modifiedDate } : {}),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/blogs/${post.slug}`,

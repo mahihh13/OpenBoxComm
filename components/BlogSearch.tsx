@@ -15,6 +15,7 @@ interface Blog {
   excerpt: string
   readTime: string
   category?: string
+  status?: 'published' | 'draft'
 }
 
 interface BlogSearchProps {
@@ -31,7 +32,7 @@ export function BlogSearch({ initialBlogs }: BlogSearchProps) {
   }, [query])
 
   const filteredBlogs = useMemo(() => {
-    const activeBlogs = initialBlogs.filter((blog) => blog.category !== 'dbw')
+    const activeBlogs = initialBlogs.filter((blog) => blog.category !== 'dbw' && blog.status !== 'draft')
     if (!debouncedQuery) return activeBlogs
     return activeBlogs.filter((blog) => {
       const haystack = `${blog.title} ${blog.server} ${blog.excerpt}`.toLowerCase()

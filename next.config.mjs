@@ -33,18 +33,6 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'devfolio.co',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'logo.clearbit.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'openboxcomm.in',
         port: '',
         pathname: '/**',

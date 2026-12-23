@@ -47,14 +47,23 @@ export interface Servers {
   inviteCode?: string
 }
 
+export type BlogStatus = 'published' | 'draft'
+
 export interface Blog {
   slug: string
   title: string
   server: string
   date: string
+  modifiedDate?: string
   excerpt: string
   readTime: string
   category?: 'dbw'
+  status?: BlogStatus
+  tags?: string[]
+  seoTitle?: string
+  metaDescription?: string
+  coverImage?: string
+  coverImagePrompt?: string
   authorId?: string
   hasImage?: boolean
   imageAlt?: string
@@ -434,6 +443,76 @@ export const events: Event[] = [
 
 export const blogs: Blog[] = [
   {
+    slug: 'building-a-developer-community-for-learning-and-collaboration',
+    title: 'Building a Space Where Developers Can Learn, Share and Collaborate',
+    server: 'OB Dev',
+    date: '2027-01-02',
+    status: 'published',
+    seoTitle: 'Building a Space Where Developers Can Learn, Share and Collaborate',
+    metaDescription:
+      'What makes a developer community worth staying in? Explore how clear structure, knowledge sharing, and collaboration bring programmers together.',
+    excerpt:
+      'Developers have access to endless tutorials, yet still need spaces to connect, share knowledge, and build together. Here is what makes a developer community valuable.',
+    readTime: '6 min read',
+    tags: ['developer community', 'collaboration', 'knowledge sharing', 'programming'],
+  },
+  {
+    slug: 'why-collaboration-matters-in-software-development',
+    title: 'Beyond Tutorials: Why Collaboration Matters in Software Development',
+    server: 'OB Dev',
+    date: '2026-12-30',
+    status: 'published',
+    seoTitle: 'Beyond Tutorials: Why Collaboration Matters in Software Development',
+    metaDescription:
+      'Writing code is only part of software development. Learn why communication, code reviews, version control, and collaboration make you a stronger developer.',
+    excerpt:
+      'Modern software projects rely on communication, code reviews, and shared problem-solving. Here is why collaboration matters even if you code solo today.',
+    readTime: '5 min read',
+    tags: ['collaboration', 'software development', 'code review', 'git'],
+  },
+  {
+    slug: 'learning-to-code-alone-vs-with-a-developer-community',
+    title: 'Learning to Code Alone vs Learning with a Developer Community',
+    server: 'OB Dev',
+    date: '2026-12-28',
+    status: 'published',
+    seoTitle: 'Learning to Code Alone vs Learning with a Developer Community',
+    metaDescription:
+      'Compare self-learning and community-based learning side by side, and see how combining both approaches builds stronger programming habits.',
+    excerpt:
+      'Both independent study and community-based learning have strengths and trade-offs. Here is how they compare and how to combine both.',
+    readTime: '5 min read',
+    tags: ['self-learning', 'developer community', 'programming', 'learning'],
+  },
+  {
+    slug: 'how-to-find-your-first-programming-community',
+    title: 'How to Find Your First Programming Community as a Beginner',
+    server: 'OB Dev',
+    date: '2026-12-25',
+    status: 'published',
+    seoTitle: 'How to Find Your First Programming Community as a Beginner',
+    metaDescription:
+      'New to coding and unsure where to start? Learn how to choose a programming community, ask good questions, and build meaningful connections.',
+    excerpt:
+      'Finding people to learn alongside can make your programming journey more enjoyable and rewarding. Here is how beginners can find the right community.',
+    readTime: '5 min read',
+    tags: ['beginners', 'programming community', 'discord', 'learning'],
+  },
+  {
+    slug: 'why-every-developer-needs-an-online-coding-community',
+    title: 'Why Every Developer Should Be Part of an Online Coding Community',
+    server: 'OB Dev',
+    date: '2026-12-23',
+    status: 'published',
+    seoTitle: 'Why Every Developer Should Be Part of an Online Coding Community',
+    metaDescription:
+      'From getting unstuck faster to finding collaborators and staying motivated, explore why online coding communities matter for every developer.',
+    excerpt:
+      'Learning and building everything alone can become difficult. Here is why joining an online coding community can make a real difference in your journey.',
+    readTime: '5 min read',
+    tags: ['coding community', 'developers', 'collaboration', 'learning'],
+  },
+  {
     slug: 'diwali-with-openbox',
     title: 'Happy Diwali from OpenBox',
     server: 'Community Update',
@@ -644,6 +723,17 @@ export function getServer(slug: string) {
 
 export function getEvent(id: string): Event | undefined {
   return events.find((e) => e.id === id)
+}
+
+export function isBlogPublished(blog: Blog): boolean {
+  if (blog.category === 'dbw') return false
+  if (blog.status === 'draft') return false
+  const today = new Date().toISOString().slice(0, 10)
+  return blog.date <= today
+}
+
+export function getPublishedBlogs(): Blog[] {
+  return blogs.filter(isBlogPublished)
 }
 
 export function getBlog(slug: string): Blog | undefined {

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
-import { servers, events, blogs, docs, teamMembers } from '@/lib/community-data'
+import { servers, events, getPublishedBlogs, docs, teamMembers } from '@/lib/community-data'
 import { SITE_URL } from '@/lib/constants'
+
+export const revalidate = 3600
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Canonical static pages
@@ -46,15 +48,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  // 4. Dynamic blog posts (/blogs/[slug]) with genuine publish date
-  const blogRoutes: MetadataRoute.Sitemap = blogs
-    .filter((blog) => blog.category !== 'dbw')
-    .map((b) => ({
-      url: `${SITE_URL}/blogs/${b.slug}`,
-      lastModified: new Date(b.date),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    }))
+  // 4. Dynamic published blog posts (/blogs/[slug]) with genuine date
+  const blogRoutes: MetadataRoute.Sitemap = getPublishedBlogs().map((b) => ({
+    url: `${SITE_URL}/blogs/${b.slug}`,
+    lastModified: new Date(b.modifiedDate || b.date),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }))
 
   // 5. Dynamic documentation pages (/doc/[slug])
   const docRoutes: MetadataRoute.Sitemap = docs.map((d) => ({
